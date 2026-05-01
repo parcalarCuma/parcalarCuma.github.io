@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cuma Parçalar | Portfolio</title>
+  <meta name="description" content="Bilgisayar Mühendisliği öğrencisi ve yazılım geliştirici Cuma Parçalar'ın kişisel portfolyo sitesi."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0d1117;--bg2:#161b22;--bg3:#1e2530;--bg4:#252d3a;
+      --accent:#4f8ef7;--accent2:#7c5cf7;
+      --green:#3fb950;--orange:#f0883e;--red:#f85149;
+      --text:#e6edf3;--muted:#8b949e;--border:#30363d;
+      --radius:12px;--tr:0.25s ease;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6}
+
+    /* NAV */
+    nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(13,17,23,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(79,142,247,0.12);padding:0 2.5rem;height:68px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 30px rgba(0,0,0,0.3)}
+    nav::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(79,142,247,0.4),rgba(124,92,247,0.4),transparent)}
+    .nav-left{display:flex;align-items:center;gap:0.9rem;text-decoration:none}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(79,142,247,0.5);flex-shrink:0}
+    .nav-logo{font-family:'Inter',sans-serif;font-size:0.95rem;font-weight:600;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;transition:opacity var(--tr)}
+    .nav-left:hover .nav-logo{opacity:0.8}
+    .nav-links{display:flex;gap:0.25rem;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;transition:all var(--tr);padding:0.45rem 0.9rem;border-radius:8px}
+    .nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+    .nav-links a.active-link{color:var(--accent)}
+
+    /* LAYOUT */
+    .section{padding:100px 2rem;max-width:1050px;margin:0 auto}
+    .section-header{margin-bottom:3rem}
+    .section-label{font-family:'Fira Code',monospace;color:var(--accent);font-size:0.85rem;letter-spacing:1px;margin-bottom:0.5rem}
+    .section-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;display:flex;align-items:center;gap:1rem}
+    .section-title::after{content:'';flex:1;height:1px;background:var(--border);max-width:280px}
+
+    /* HERO */
+    #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;max-width:1050px;margin:0 auto;padding-left:2rem;padding-right:2rem}
+    .hero-greeting{font-family:'Fira Code',monospace;color:var(--accent);font-size:1rem;margin-bottom:1.25rem}
+    #hero h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:0.75rem;background:linear-gradient(135deg,var(--text) 40%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    #hero h2{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:400;color:var(--muted);margin-bottom:1.75rem}
+    .hero-desc{max-width:560px;color:var(--muted);font-size:1.05rem;margin-bottom:2.5rem;line-height:1.8}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+    .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.75rem;border-radius:var(--radius);font-weight:600;font-size:0.9rem;text-decoration:none;transition:all var(--tr);cursor:pointer;border:none;font-family:'Inter',sans-serif}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:#3a7de0;transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,142,247,0.3)}
+    .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+    .hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+    .stat{display:flex;flex-direction:column}
+    .stat-num{font-size:1.8rem;font-weight:700;color:var(--text)}
+    .stat-label{font-size:0.8rem;color:var(--muted)}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr;gap:3rem;align-items:start}
+    .about-text p{color:var(--muted);margin-bottom:1rem;line-height:1.85}
+    .about-photo{width:100%;aspect-ratio:1;border-radius:var(--radius);background:var(--bg3);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:5rem;overflow:hidden;position:relative}
+    .about-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+
+    /* LANGUAGES */
+    .lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+    .lang-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;transition:border-color var(--tr),transform var(--tr);position:relative;overflow:hidden}
+    .lang-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+    .lang-card::before{content:'';position:absolute;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .lang-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+    .lang-icon{font-size:1.75rem}
+    .lang-level{display:none}
+    .lang-name{font-size:1rem;font-weight:600;margin-bottom:0.3rem}
+    .lang-desc{font-size:0.78rem;color:var(--muted);margin-bottom:0.85rem}
+    .lang-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem}
+    .lang-tag{background:rgba(79,142,247,0.08);color:var(--muted);border:1px solid rgba(79,142,247,0.18);border-radius:5px;padding:0.18rem 0.55rem;font-size:0.7rem;font-family:'Fira Code',monospace;transition:all var(--tr)}
+    .lang-card:hover .lang-tag{color:var(--accent);border-color:rgba(79,142,247,0.35)}
+
+    /* PROJECTS */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+    .project-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;display:flex;flex-direction:column;gap:1rem;transition:border-color var(--tr),transform var(--tr)}
+    .project-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+    .project-top{display:flex;justify-content:space-between;align-items:flex-start}
+    .folder-icon{font-size:2rem}
+    .project-links{display:flex;gap:0.75rem}
+    .project-links a{color:var(--muted);text-decoration:none;transition:color var(--tr)}
+    .project-links a:hover{color:var(--accent)}
+    .project-card h3{font-size:1rem;font-weight:700}
+    .project-card p{color:var(--muted);font-size:0.875rem;flex:1;line-height:1.7}
+    .project-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto}
+    .project-tag{background:rgba(79,142,247,0.1);color:var(--accent);border:1px solid rgba(79,142,247,0.25);border-radius:6px;padding:0.25rem 0.65rem;font-size:0.75rem;font-family:'Fira Code',monospace}
+    .project-status{font-size:0.72rem;font-family:'Fira Code',monospace;padding:0.15rem 0.5rem;border-radius:4px;margin-bottom:0.25rem;display:inline-block}
+    .status-live{background:rgba(63,185,80,0.15);color:var(--green)}
+    .status-wip{background:rgba(240,136,62,0.15);color:var(--orange)}
+    .status-archive{background:rgba(139,148,158,0.1);color:var(--muted)}
+
+    /* TIMELINE */
+    .timeline{position:relative;padding-left:2rem}
+    .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+    .timeline-item{position:relative;margin-bottom:2.5rem;padding-left:1.5rem}
+    .timeline-item::before{content:'';position:absolute;left:-2rem;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
+    .timeline-date{font-family:'Fira Code',monospace;font-size:0.78rem;color:var(--muted);margin-bottom:0.4rem}
+    .timeline-title{font-size:1rem;font-weight:700;margin-bottom:0.2rem}
+    .timeline-sub{font-size:0.875rem;color:var(--accent);margin-bottom:0.75rem}
+    .timeline-desc{font-size:0.875rem;color:var(--muted);line-height:1.75}
+
+    /* CONTACT */
+    #contact{text-align:center}
+    .contact-inner{max-width:580px;margin:0 auto}
+    .contact-inner p{color:var(--muted);margin:1.5rem 0 2.5rem;font-size:1.05rem;line-height:1.8}
+    .social-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:3rem}
+    .social-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.5rem;display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--muted);font-size:0.9rem;font-weight:500;transition:all var(--tr);min-width:150px;justify-content:center}
+    .social-card:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+    footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.78rem;border-top:1px solid var(--border);font-family:'Fira Code',monospace}
+
+    .scroll-top{position:fixed;bottom:2rem;right:2rem;background:var(--bg2);border:1px solid var(--border);color:var(--muted);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:all var(--tr);opacity:0;pointer-events:none}
+    .scroll-top.visible{opacity:1;pointer-events:all}
+    .scroll-top:hover{border-color:var(--accent);color:var(--accent)}
+
+    .fade{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+    .fade.in{opacity:1;transform:translateY(0)}
+
+    @media(max-width:768px){
+      .about-grid{grid-template-columns:1fr}.about-photo{max-width:180px}
+      .hero-stats{gap:1.5rem}.section{padding:80px 1.25rem}
+      .nav-links a{font-size:0.78rem;padding:0.4rem 0.6rem}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-left">
+    <img src="foto.jpg" alt="Cuma Parçalar" class="nav-avatar"/>
+    <span class="nav-logo">Cuma Parçalar</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Hakkımda</a></li>
+    <li><a href="#languages">Diller</a></li>
+    <li><a href="#projects">Projeler</a></li>
+    <li><a href="#experience">Eğitim</a></li>
+    <li><a href="#contact">İletişim</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <h1>Cuma Parçalar</h1>
+  <h2>Bilgisayar Mühendisliği Öğrencisi & Yazılım Geliştirici</h2>
+  <p class="hero-desc">
+    İzmir Ekonomi Üniversitesi'nde Bilgisayar Mühendisliği okuyorum.
+    Kurumsal Java uygulamalarından otonom sistemlere, tasarım kalıplarından
+    veri yapılarına, Python ile veri biliminden yapay zeka destekli optimizasyona
+    kadar geniş bir yelpazede projeler geliştiriyorum.
+  </p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-primary">🚀 Projelerimi Gör</a>
+    <a href="#contact" class="btn btn-outline">✉ İletişime Geç</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">7+</span><span class="stat-label">Tamamlanan Proje</span></div>
+    <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Programlama Dili</span></div>
+    <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Unit Test (JUnit 5)</span></div>
+  </div>
+</section>
+
+<!-- HAKKIMDA -->
+<section id="about" class="section">
+  <div class="section-header">
+
+    <h2 class="section-title">Hakkımda</h2>
+  </div>
+  <div class="about-grid fade">
+    <div class="about-text">
+      <p>
+        Ben <strong style="color:var(--text)">Cuma Parçalar</strong>; İzmir Ekonomi Üniversitesi
+        Bilgisayar Mühendisliği bölümünde, İngilizce eğitim veren Mühendislik Fakültesi'nde okuyorum.
+        Yazılım geliştirmeyi yalnızca bir meslek olarak değil, problem çözme ve değer üretme biçimi olarak görüyorum.
+      </p>
+      <p>
+        Java ekosisteminde kurumsal düzeyde projeler geliştiriyorum. DAO, Factory, Singleton,
+        Composite ve Observer gibi tasarım kalıplarını üretim kalitesinde kod yazarken aktif olarak
+        uyguluyorum. Maven, Git ve JUnit 5 ile hem bireysel hem de takım projelerinde deneyim kazandım.
+      </p>
+      <p>
+        TEKNOFEST kapsamında Baykar'ın StemBox platformunda otonom araç yazılımı geliştirdim.
+        NumPy ve Pandas ile ileri düzey veri işleme yapıyorum; veri yapıları ve veritabanı tasarımı
+        alanlarında aktif çalışmalarımı sürdürüyorum.
+      </p>
+      <p>
+        Dil yetkinlikleri açısından; eğitim dilim olan <strong style="color:var(--text)">İngilizce'yi ileri düzeyde</strong> kullanıyorum.
+        Üniversitede dört dönem aldığım <strong style="color:var(--text)">Almanca</strong> eğitimiyle başlangıç-orta seviyesindeyim (A2–B1).
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMLAMA DİLLERİ -->
+<section id="languages" class="section">
+  <div class="section-header">
+
+    <h2 class="section-title">Programlama Dilleri & Teknolojiler</h2>
+  </div>
+  <div class="lang-grid">
+
+    <div class="lang-card fade">
+      <div class="lang-top"><span class="lang-icon">☕</span><span class="lang-level level-advanced">İleri</span></div>
+      <div class="lang-name">Java</div>
+      <div class="lang-desc">OOP, tasarım kalıpları, GUI geliştirme, kurumsal uygulamalar</div>
+      <div class="lang-tags">
+        <span class="lang-tag">Maven</span>
+        <span class="lang-tag">JUnit 5</span>
+        <span class="lang-tag">Swing</span>
+        <span class="lang-tag">JavaFX</span>
+        <span class="lang-tag">JDBC</span>
+        <span class="lang-tag">FlatLaf</span>
+        <span class="lang-tag">Lambda &amp; Stream</span>
+        <span class="lang-tag">Multithreading</span>
+        <span class="lang-tag">Factory</span>
+        <span class="lang-tag">DAO</span>
+        <span class="lang-tag">Singleton</span>
+        <span class="lang-tag">Composite</span>
+        <span class="lang-tag">Observer</span>
+      </div>
+    </div>
+
+    <div class="lang-card fade">
+      <div class="lang-top"><span class="lang-icon">🐍</span><span class="lang-level level-intermediate">Orta</span></div>
+      <div class="lang-name">Python</div>
+      <div class="lang-desc">Veri işleme, otonom sistemler, bilimsel hesaplama</div>
+      <div class="lang-tags">
+        <span class="lang-tag">NumPy</span>
+        <span class="lang-tag">Pandas</span>
+        <span class="lang-tag">Baykar StemBox</span>
+        <span class="lang-tag">GNSS / IMU / Lidar</span>
+        <span class="lang-tag">Otonom Kontrol</span>
+      </div>
+    </div>
+
+    <div class="lang-card fade">
+      <div class="lang-top"><span class="lang-icon">🛢️</span><span class="lang-level level-intermediate">Orta</span></div>
+      <div class="lang-name">SQL</div>
+      <div class="lang-desc">İlişkisel veritabanı tasarımı, sorgulama ve yönetimi</div>
+      <div class="lang-tags">
+        <span class="lang-tag">MySQL 8</span>
+        <span class="lang-tag">MySQL Workbench</span>
+        <span class="lang-tag">Şema Tasarımı</span>
+        <span class="lang-tag">Stored Procedure</span>
+        <span class="lang-tag">PreparedStatement</span>
+        <span class="lang-tag">VIEW</span>
+      </div>
+    </div>
+
+    <div class="lang-card fade">
+      <div class="lang-top"><span class="lang-icon">⚙️</span><span class="lang-level level-beginner">Başlangıç</span></div>
+      <div class="lang-name">C</div>
+      <div class="lang-desc">Sistem programlama, bellek yönetimi</div>
+      <div class="lang-tags">
+        <span class="lang-tag">Pointer</span>
+        <span class="lang-tag">Memory Management</span>
+        <span class="lang-tag">Struct</span>
+      </div>
+    </div>
+
+    <div class="lang-card fade">
+      <div class="lang-top"><span class="lang-icon">🌐</span><span class="lang-level level-beginner">Başlangıç</span></div>
+      <div class="lang-name">HTML / CSS</div>
+      <div class="lang-desc">Web arayüzü geliştirme, responsive tasarım</div>
+      <div class="lang-tags">
+        <span class="lang-tag">Bootstrap 5</span>
+        <span class="lang-tag">Flexbox</span>
+        <span class="lang-tag">CSS Variables</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJELER -->
+<section id="projects" class="section">
+  <div class="section-header">
+
+    <h2 class="section-title">Projeler</h2>
+  </div>
+  <div class="projects-grid">
+
+    <!-- TEKNOFEST Lojistik Optimizasyon -->
+    <div class="project-card fade">
+      <div class="project-top">
+        <span class="folder-icon">🚛</span>
+        <div class="project-links">
+          <a href="https://www.teknofest.org/tr/yarismalar/yapay-zeka-destekli-lojistik-anahat-optimizasyonu-yarismasi/" target="_blank" title="TEKNOFEST">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <h3>TEKNOFEST — Lojistik Anahat Optimizasyonu</h3>
+      <p>Hepsiburada iş birliğiyle düzenlenen TEKNOFEST 2026 yarışması. Lojistik ağlarındaki araç rotalama problemini (VRP) yapay zeka ve matematiksel optimizasyon yöntemleriyle çözmeyi hedefliyor. Makine öğrenmesiyle günlük kargo talebi tahmini yapılıyor; sabit filo ve spot araç havuzu arasında kapasite, hacim ve servis kısıtlarını gözeten en verimli rota planı oluşturuluyor.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">VRP</span>
+        <span class="project-tag">Optimizasyon</span>
+        <span class="project-tag">Makine Öğrenmesi</span>
+        <span class="project-tag">NumPy</span>
+        <span class="project-tag">Pandas</span>
+      </div>
+    </div>
+
+    <!-- Sports-Manager -->
+    <div class="project-card fade">
+      <div class="project-top">
+        <span class="folder-icon">⚽</span>
+        <div class="project-links">
+          <a href="https://github.com/parcalarCuma" target="_blank" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <h3>Sports-Manager</h3>
+      <p>Çok sporlu yönetim simülasyon framework'ü. Futbol, basketbol gibi farklı spor dallarının ortak interface ve abstract sınıf altyapısı üzerinde çalışması sağlanmış. Factory Pattern ve Observer tasarım kalıpları, kaydetme/yükleme sistemi ve 30+ JUnit 5 birim testi içeriyor.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">Maven</span>
+        <span class="project-tag">JUnit 5</span>
+        <span class="project-tag">Factory Pattern</span>
+        <span class="project-tag">Abstract Classes</span>
+      </div>
+    </div>
+
+    <!-- Römork ERP -->
+    <div class="project-card fade">
+      <div class="project-top">
+        <span class="folder-icon">🏭</span>
+        <div class="project-links">
+          <a href="https://github.com/parcalarCuma" target="_blank" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <h3>Römork ERP</h3>
+      <p>Römork ve çeki demiri üretimi için geliştirilmiş masaüstü ERP uygulaması. 15 tablolu MySQL veritabanı, tam CRUD arayüzü, müşteri/sipariş/iş emri/stok modülleri. DAO pattern, Singleton ve SwingWorker ile kurumsal yazılım standartlarında hayata geçirildi.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java 23</span>
+        <span class="project-tag">Swing</span>
+        <span class="project-tag">FlatLaf</span>
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">DAO</span>
+        <span class="project-tag">Maven</span>
+      </div>
+    </div>
+
+    <!-- FSM Simulator -->
+    <div class="project-card fade">
+      <div class="project-top">
+        <span class="folder-icon">🤖</span>
+        <div class="project-links">
+          <a href="https://github.com/parcalarCuma" target="_blank" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <h3>FSM Simulator</h3>
+      <p>Java ile geliştirilmiş komut satırı tabanlı Deterministik Sonlu Durum Makinesi simülatörü. İnteraktif konsol arayüzü, .fs binary format desteği, kapsamlı hata yönetimi ve loglama altyapısı içeriyor. 10+ sınıftan oluşan modüler bir mimariyle tasarlandı.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">FSM</span>
+        <span class="project-tag">OOP</span>
+        <span class="project-tag">Serialization</span>
+        <span class="project-tag">CLI</span>
+      </div>
+    </div>
+
+    <!-- TEKNOFEST -->
+    <div class="project-card fade">
+      <div class="project-top">
+        <span class="folder-icon">🚁</span>
+        <div class="project-links">
+          <a href="https://teknofest.org" target="_blank" title="TEKNOFEST">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <h3>TEKNOFEST — Uçan Araba Simülasyon</h3>
+      <p>TEKNOFEST 2025 Uçan Araba Simülasyon Yarışması kapsamında Baykar StemBox platformu üzerinde geliştirilen otonom araç kontrol yazılımı. GNSS, IMU, Lidar, Radar ve Barometre sensörleriyle çalışan otonom navigasyon ve bölge tespiti sistemi hayata geçirildi.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Baykar StemBox</span>
+        <span class="project-tag">GNSS</span>
+        <span class="project-tag">IMU</span>
+        <span class="project-tag">Otonom</span>
+      </div>
+    </div>
+
+    <!-- WeatherStation -->
+    <div class="project-card fade">
+      <div class="project-top">
+        <span class="folder-icon">🌤️</span>
+        <div class="project-links">
+          <a href="https://github.com/parcalarCuma" target="_blank" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <h3>WeatherStation</h3>
+      <p>JavaFX ile geliştirilen çok iş parçacıklı hava durumu istasyonu simülatörü. Dinamik sensör ekleme ve durdurma, paralel thread yönetimi, senkronize veri toplama ve anlık dosyaya yazma özelliklerini barındıran interaktif bir masaüstü uygulaması.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">JavaFX</span>
+        <span class="project-tag">Multithreading</span>
+        <span class="project-tag">Maven</span>
+      </div>
+    </div>
+
+    <!-- ObjectVilleGame -->
+    <div class="project-card fade">
+      <div class="project-top">
+        <span class="folder-icon">🏙️</span>
+        <div class="project-links">
+          <a href="https://github.com/parcalarCuma" target="_blank" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <h3>ObjectVille City Simulator</h3>
+      <p>SimCity'den ilham alınan şehir yapım simülatörü. Composite Pattern ile modellenen şehir haritası üzerinde Hastane, Enerji Santrali, Su Pompası, Polis Merkezi, Okul ve çeşitli bölge türleri yerleştirilebiliyor. Hizmet dağıtımı ve bölge yönetimi mekanizmaları içeriyor.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">Composite Pattern</span>
+        <span class="project-tag">OOP</span>
+        <span class="project-tag">City Sim</span>
+      </div>
+    </div>
+
+    <!-- RPG Combat Engine -->
+    <div class="project-card fade">
+      <div class="project-top">
+        <span class="folder-icon">⚔️</span>
+        <div class="project-links">
+          <a href="https://github.com/parcalarCuma" target="_blank" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <h3>RPG Combat Engine</h3>
+      <p>Soyut karakter mimarisi üzerine inşa edilmiş turn-based savaş motoru. Abstract <code style="font-family:'Fira Code',monospace;font-size:0.8rem;color:var(--accent)">Character</code> sınıfından türeyen <code style="font-family:'Fira Code',monospace;font-size:0.8rem;color:var(--accent)">Warrior</code> ve <code style="font-family:'Fira Code',monospace;font-size:0.8rem;color:var(--accent)">Mage</code> tipleri, takım oluşturma (Party), rastgele savaş simülasyonu (Battle) ve seviye/deneyim sistemi içeriyor.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">Abstract Class</span>
+        <span class="project-tag">Inheritance</span>
+        <span class="project-tag">Polymorphism</span>
+        <span class="project-tag">OOP</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EĞİTİM -->
+<section id="experience" class="section">
+  <div class="section-header">
+
+    <h2 class="section-title">Eğitim & Deneyim</h2>
+  </div>
+  <div class="timeline fade">
+
+    <div class="timeline-item">
+      <div class="timeline-date">2022 — Devam Ediyor</div>
+      <div class="timeline-title">Bilgisayar Mühendisliği — Lisans</div>
+      <div class="timeline-sub">İzmir Ekonomi Üniversitesi · İzmir, TR</div>
+      <div class="timeline-desc">
+        Yazılım mühendisliği, veri yapıları, algoritma tasarımı ve veritabanı sistemleri
+        alanlarında kapsamlı bir müfredat izliyorum. Teorik bilgiyi endüstri standartlarındaki
+        proje geliştirme deneyimiyle pekiştiriyorum.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2025 — Devam Ediyor</div>
+      <div class="timeline-title">TEKNOFEST — Lojistik Anahat Optimizasyonu Yarışması</div>
+      <div class="timeline-sub">Hepsiburada · TEKNOFEST 2026</div>
+      <div class="timeline-desc">
+        Yapay zeka destekli araç rotalama (VRP) problemi üzerine çalışıyorum. Makine öğrenmesi
+        ile talep tahmini ve matematiksel optimizasyon yöntemleriyle lojistik ağlarında verimlilik
+        artışı sağlamayı hedefleyen bir sistem geliştiriyorum.
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2025</div>
+      <div class="timeline-title">TEKNOFEST — Uçan Araba Simülasyon Yarışması</div>
+      <div class="timeline-sub">Baykar StemBox · Türkiye</div>
+      <div class="timeline-desc">
+        Baykar'ın StemBox platformu üzerinde Python ile otonom araç kontrol yazılımı geliştirdim.
+        GNSS, IMU ve Lidar sensör entegrasyonuyla bölge tespiti ve otonom navigasyon sistemleri hayata geçirdim.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="contact" class="section">
+  <div class="contact-inner fade">
+    <div class="section-header" style="text-align:center">
+
+      <h2 class="section-title" style="justify-content:center">İletişim</h2>
+    </div>
+    <p>
+      Bir proje fikrin mi var, iş birliği yapmak mı istiyorsun ya da sadece merhaba demek mi?
+      Mesaj atmaktan çekinme — genellikle hızlı dönüş yaparım.
+    </p>
+    <a href="mailto:cumaparcalar334@gmail.com" class="btn btn-primary" style="font-size:1rem;padding:0.9rem 2.25rem">
+      ✉ E-posta Gönder
+    </a>
+    <div class="social-grid">
+      <a href="https://github.com/parcalarCuma" target="_blank" class="social-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/cuma-par%C3%A7alar-579836346/" target="_blank" class="social-card">
+        <span style="font-weight:700">in</span> LinkedIn
+      </a>
+      <a href="mailto:cumaparcalar334@gmail.com" class="social-card">
+        <span>✉</span> cumaparcalar334@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Tasarlandı &amp; Geliştirildi — Cuma Parçalar &nbsp;·&nbsp; <span id="year"></span></p>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Yukarı">↑</button>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open') }
+  window.addEventListener('scroll',()=>{
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400)
+  });
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'),i*100); obs.unobserve(e.target) } })
+  },{threshold:0.08});
+  document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll',()=>{
+    let cur=''; sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-120) cur=s.id });
+    navLinks.forEach(a=>{ a.style.color=a.getAttribute('href')==='#'+cur?'var(--text)':'' });
+  });
+</script>
+</body>
+</html>
